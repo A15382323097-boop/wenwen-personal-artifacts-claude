@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>预览 · Wenwen Studio · 雯雯雯的虹彩插画宇宙</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="雯雯雯的原创插画作品集：28 幅角色原画，四个系列，每一幅都可以翻开成虹彩全息闪卡。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Noto+Sans+SC:wght@400;500;700&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: an illustrator's gallery, soft and playful
+   IDEA a pearl-white gallery wall where each print is a holographic trading card
+   PICTURE the live holo card in the hero, then a carousel and a sphere of all 28 works
+   COLOUR pearl lilac ground, plum ink, sakura + mint accents, stage tinted by the active work
+   TYPE ZCOOL XiaoWei display + Noto Sans SC text, Bricolage for the wordmark
+   LAYOUT laptop: title left, card right, gallery band below; phone: title, card, gallery */
+:root{color-scheme:light;--bg:#EFEAF5;--surface:#FBF9FE;--ink:#2A2340;--ink2:#5E5577;--line:#DCD4EA;--sakura:#F0A3C4;--mint:#9FE0CF;--tint:#F0A3C4;--tint2:#9FE0CF;--mx:50%;--my:50%;--rx:0deg;--ry:0deg;--holo:.55}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:color-mix(in oklab,var(--tint) 10%,var(--bg));color:var(--ink);font:16px/1.65 "Noto Sans SC",system-ui,sans-serif;overflow-x:clip;transition:background-color .8s ease}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #7C5CC4;outline-offset:3px;border-radius:8px}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+header{position:sticky;top:0;z-index:20;background:color-mix(in oklab,var(--bg) 82%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid color-mix(in oklab,var(--line) 70%,transparent)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;flex-wrap:wrap}
+.mark{font:700 21px/1 "Bricolage Grotesque",sans-serif;letter-spacing:-.02em;text-decoration:none;display:flex;align-items:center;gap:10px}
+.mark i{width:22px;height:22px;border-radius:7px;background:conic-gradient(from 200deg,#F6B6D2,#BFE9F2,#FFE9A8,#CDB8FF,#F6B6D2);box-shadow:inset 0 0 0 1px #fff8}
+nav{display:flex;gap:clamp(14px,3vw,32px);font-size:15px}
+nav a{text-decoration:none;padding:8px 0;color:var(--ink2)}
+nav a:hover{color:var(--ink)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(24px,5vw,64px);padding-block:clamp(36px,6vw,80px)}
+h1{font:400 clamp(44px,6.4vw,80px)/1.08 "ZCOOL XiaoWei",serif;margin:0 0 20px;letter-spacing:.01em}
+.lede{font-size:18px;color:var(--ink2);max-width:30em;margin:0 0 28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{border:0;border-radius:999px;padding:13px 26px;min-height:48px;font-size:16px;font-weight:500;text-decoration:none;display:inline-flex;align-items:center;transition:transform .15s ease,background-color .2s}
+.btn.dark{background:var(--ink);color:var(--surface)}
+.btn.dark:hover{background:#3d335c}
+.btn.line{background:transparent;box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn.line:hover{background:#fff8}
+.btn:active{transform:scale(.97)}
+.facts{display:flex;gap:28px;margin-top:36px;flex-wrap:wrap}
+.facts b{display:block;font:700 30px/1 "Bricolage Grotesque",sans-serif;font-variant-numeric:tabular-nums}
+.facts span{font-size:14px;color:var(--ink2)}
+.stage{position:relative;display:grid;place-items:center;min-height:clamp(380px,44vw,560px);perspective:1100px}
+.glow{position:absolute;inset:4% 2%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in oklab,var(--tint) 70%,#fff),transparent);filter:blur(18px);opacity:.9;transition:background .8s}
+.holo{position:relative;width:min(78%,380px);aspect-ratio:var(--ar,1);border-radius:22px;overflow:hidden;background:var(--surface);transform:rotateX(var(--rx)) rotateY(var(--ry));transform-style:preserve-3d;transition:transform .25s ease-out;box-shadow:0 2px 0 1px #ffffffb0 inset,0 40px 70px -30px color-mix(in oklab,var(--tint) 60%,#4a3480),0 10px 24px -12px #4a348055;cursor:pointer;border:0;padding:0}
+.holo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.film,.glare{position:absolute;inset:0;pointer-events:none}
+.film{background:repeating-linear-gradient(115deg,#ff9fd0 0%,#9fe8f5 8%,#fff1a8 16%,#c9b0ff 24%,#ff9fd0 32%);background-size:300% 300%;background-position:var(--mx) var(--my);mix-blend-mode:color-dodge;opacity:calc(var(--holo)*.55);filter:saturate(1.2)}
+.glare{background:radial-gradient(circle at var(--mx) var(--my),#ffffffc0,#ffffff00 42%);mix-blend-mode:soft-light;opacity:var(--holo)}
+.edge{position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px #ffffffd0,inset 0 0 0 6px #ffffff40;pointer-events:none}
+.cap{position:absolute;left:50%;bottom:-6px;transform:translate(-50%,100%);text-align:center;width:100%}
+.cap strong{font:400 22px/1.3 "ZCOOL XiaoWei",serif;display:block}
+.cap span{font-size:14px;color:var(--ink2)}
+.band{padding-block:clamp(40px,6vw,80px)}
+.head{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+h2{font:400 clamp(32px,4vw,46px)/1.15 "ZCOOL XiaoWei",serif;margin:0}
+.sub{color:var(--ink2);margin:6px 0 0}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.chip{border:0;border-radius:14px;padding:10px 16px;min-height:44px;font-size:15px;background:var(--c,#fff);display:flex;gap:8px;align-items:baseline;transition:box-shadow .2s,transform .15s}
+.chip small{font:500 13px "Bricolage Grotesque",sans-serif;color:var(--ink2)}
+.chip[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ink)}
+.chip:hover{transform:translateY(-1px)}
+.views{display:flex;background:var(--surface);border-radius:999px;padding:4px;box-shadow:inset 0 0 0 1px var(--line)}
+.views button{border:0;background:none;border-radius:999px;padding:8px 18px;min-height:40px;font-size:15px;color:var(--ink2)}
+.views button[aria-pressed=true]{background:var(--ink);color:var(--surface)}
+.reel{display:flex;gap:clamp(14px,2vw,26px);overflow-x:auto;scroll-snap-type:x mandatory;padding:30px calc(50% - min(34vw,150px)) 46px;scrollbar-width:none;perspective:1200px}
+.reel::-webkit-scrollbar{display:none}
+.slot{flex:0 0 min(68vw,300px);scroll-snap-align:center;border:0;background:none;padding:0;text-align:left;transition:transform .35s ease,opacity .35s;transform:rotateY(var(--turn,0deg)) scale(var(--s,1));opacity:var(--o,1)}
+.slot .pic{position:relative;aspect-ratio:4/5;border-radius:18px;overflow:hidden;background:var(--surface);box-shadow:0 0 0 1px #ffffffd0 inset,0 26px 40px -24px #4a348066}
+.slot img{width:100%;height:100%;object-fit:cover;display:block}
+.slot .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,#ffffff70 46%,transparent 58%);mix-blend-mode:soft-light}
+.slot p{margin:12px 2px 0;display:flex;justify-content:space-between;gap:8px}
+.slot strong{font:400 19px/1.3 "ZCOOL XiaoWei",serif}
+.slot small{font:500 13px/2 "Bricolage Grotesque",sans-serif;color:var(--ink2);white-space:nowrap}
+.navs{display:flex;justify-content:center;gap:10px}
+.round{width:48px;height:48px;border-radius:50%;border:0;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);display:grid;place-items:center}
+.round:hover{background:#fff}
+.round svg{width:20px;height:20px}
+.globe{position:relative;height:clamp(420px,60vw,620px);perspective:1400px;touch-action:none;cursor:grab;user-select:none}
+.globe:active{cursor:grabbing}
+.orb{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
+.tile{position:absolute;width:var(--tw);height:var(--tw);margin:calc(var(--tw)/-2);border-radius:14px;overflow:hidden;border:0;padding:0;background:var(--surface);box-shadow:0 0 0 1px #fffd inset;backface-visibility:hidden}
+.tile img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.hint{text-align:center;color:var(--ink2);font-size:14px;margin:8px 0 0}
+.about{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start}
+.about p{font-size:17px;max-width:34em}
+.feats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.feat{background:var(--surface);border-radius:18px;padding:20px;box-shadow:inset 0 0 0 1px var(--line)}
+.feat svg{width:30px;height:30px;stroke:var(--ink);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.feat h3{font-size:16px;margin:10px 0 4px}
+.feat p{font-size:14px;color:var(--ink2);margin:0}
+footer{border-top:1px solid var(--line);padding-block:28px 40px;color:var(--ink2);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+dialog{border:0;padding:0;background:transparent;max-width:none;max-height:none;width:100%;height:100%;color:var(--ink)}
+dialog::backdrop{background:color-mix(in oklab,var(--bg) 70%,#2a234080);backdrop-filter:blur(10px)}
+.viewer{min-height:100%;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center;gap:clamp(20px,4vw,56px);padding:clamp(20px,4vw,56px) max(5vw,16px)}
+.flip{position:relative;width:min(100%,520px);justify-self:center;aspect-ratio:var(--ar,1);perspective:1400px}
+.faces{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,.7,.3,1)}
+.flip.back .faces{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden}
+.face.rear{transform:rotateY(180deg);border-radius:22px;background:linear-gradient(150deg,var(--surface),color-mix(in oklab,var(--tint) 30%,var(--surface)));box-shadow:inset 0 0 0 1px #fff,0 30px 60px -30px #4a348066;padding:clamp(20px,4vw,40px);display:flex;flex-direction:column;justify-content:space-between;overflow:auto}
+.face .holo{width:100%;height:100%}
+.rear .ed{font:700 15px "Bricolage Grotesque",sans-serif;color:var(--ink2)}
+.rear h3{font:400 clamp(30px,4vw,44px)/1.15 "ZCOOL XiaoWei",serif;margin:8px 0}
+.rear .seal{width:64px;height:64px;border-radius:50%;background:conic-gradient(#F6B6D2,#BFE9F2,#FFE9A8,#CDB8FF,#F6B6D2);display:grid;place-items:center;font:400 22px "ZCOOL XiaoWei",serif;box-shadow:inset 0 0 0 3px #fffb}
+.info .series{font-size:14px;color:var(--ink2)}
+.info h2{margin:4px 0 6px}
+.info .tag{font-size:18px;margin:0 0 18px}
+.info .desc{color:var(--ink2);margin:0 0 24px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0}
+.seg button{border:0;border-radius:999px;padding:8px 14px;min-height:40px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);font-size:14px}
+.seg button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ink)}
+.slide{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--ink2);margin-bottom:22px}
+.slide input{flex:1;max-width:220px;accent-color:#7C5CC4}
+.close{position:fixed;top:max(16px,env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px));z-index:2}
+.count{font:500 14px "Bricolage Grotesque",sans-serif;color:var(--ink2);font-variant-numeric:tabular-nums}
+.matte .film,.matte .glare{opacity:0}
+.glass .film{opacity:calc(var(--holo)*.18)}
+.glass .glare{opacity:calc(var(--holo)*1.2)}
+@media(max-width:860px){.hero,.about,.viewer{grid-template-columns:minmax(0,1fr)}.stage{min-height:420px;margin-bottom:40px}.viewer{align-content:start;padding-top:72px}}
+@media(max-width:520px){nav{display:none}.facts{gap:20px}.feats{grid-template-columns:minmax(0,1fr)}.lede{font-size:17px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="mark" href="#top"><i aria-hidden="true"></i>Wenwen Studio</a>
+<nav aria-label="主导航"><a href="#works">作品</a><a href="#series">系列</a><a href="#about">关于雯雯雯</a></nav>
+</div></header>
+
+<main id="top">
+<section class="wrap hero">
+<div>
+<h1>雯雯雯的<br>虹彩插画宇宙</h1>
+<p class="lede">原创角色与双人插画，每一幅都镀上一层会随光流动的彩虹薄膜。点开任意一幅，就能翻看它的全息闪卡。</p>
+<div class="cta"><a class="btn dark" href="#works">浏览作品集</a><button class="btn line" id="shuffle" type="button">换一张看看</button></div>
+<div class="facts"><div><b id="fWorks">28</b><span>幅原创插画</span></div><div><b id="fSeries">4</b><span>个系列</span></div><div><b>3D</b><span>全息闪卡</span></div></div>
+</div>
+<div class="stage" id="stage">
+<div class="glow" aria-hidden="true"></div>
+<button class="holo" id="heroCard" type="button" aria-label="打开这幅作品的全息闪卡">
+<img id="heroImg" alt="" src="https://wenwen-studio.wenwen-art.workers.dev/assets/originals/charm-01-hanfu-crown-chibi.jpg">
+<span class="film"></span><span class="glare"></span><span class="edge"></span>
+</button>
+<div class="cap" aria-live="polite"><strong id="heroTitle">红衣小冠</strong><span id="heroSub">绮梦萌趣</span></div>
+</div>
+</section>
+
+<section class="band" id="works">
+<div class="wrap">
+<div class="head" id="series">
+<div><h2>作品集</h2><p class="sub">按系列筛选，左右滑动或用方向键切换，点开就是闪卡。</p></div>
+<div class="views" role="group" aria-label="展示方式"><button type="button" aria-pressed="true" data-view="reel">轮播</button><button type="button" aria-pressed="false" data-view="globe">星球</button></div>
+</div>
+<div class="chips" id="chips" role="group" aria-label="系列"></div>
+</div>
+<div id="reelView">
+<div class="reel" id="reel" tabindex="0" aria-label="作品轮播"></div>
+<div class="navs"><button class="round" id="prev" type="button" aria-label="上一幅"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="round" id="next" type="button" aria-label="下一幅"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+</div>
+<div id="globeView" hidden>
+<div class="globe" id="globe" aria-label="作品星球，可拖拽旋转"><div class="orb" id="orb"></div></div>
+<p class="hint">拖拽旋转星球，点击任意一幅打开闪卡</p>
+</div>
+</section>
+
+<section class="band" id="about">
+<div class="wrap about">
+<div>
+<h2>关于雯雯雯</h2>
+<p>我是雯雯雯，喜欢画 Q 版角色和成双成对的小故事：古风汉服、甜点茶会、牵手跃起的瞬间。这里收录了四个系列的原创插画，绮梦萌趣、甜蜜双人、星愿典藏，以及最早的两幅先期典藏。</p>
+<p>每幅作品都做成了一张可以翻面的全息闪卡，正面是原画和流动的彩虹镀膜，背面写着它的故事。</p>
+</div>
+<div class="feats">
+<div class="feat"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="8" width="10" height="16" rx="2"/><rect x="18" y="8" width="10" height="16" rx="2"/><path d="M11 4h10"/></svg><h3>轮播</h3><p>滑动、滚轮或方向键切换作品</p></div>
+<div class="feat"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11"/><ellipse cx="16" cy="16" rx="11" ry="4.5"/><path d="M16 5c-4 4-4 18 0 22"/></svg><h3>星球</h3><p>全部作品环绕成球，自由拖拽</p></div>
+<div class="feat"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 22c5-10 17-10 22 0"/><path d="M8 22c4-6 12-6 16 0"/><path d="M11 22c3-3 7-3 10 0"/></svg><h3>彩虹镀膜</h3><p>镀膜光泽随鼠标或手机倾斜流动</p></div>
+<div class="feat"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="4" width="18" height="24" rx="3"/><path d="M12 12l8 8M20 12l-8 8"/></svg><h3>全息闪卡</h3><p>可以翻面，换三种质感</p></div>
+</div>
+</div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© 雯雯雯 · Wenwen Studio</span><span>所有插画均为原创，请勿转载</span></div></footer>
+
+<dialog id="viewer" aria-label="全息闪卡">
+<button class="round close" id="close" type="button" aria-label="关闭"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<div class="viewer">
+<div class="flip" id="flip">
+<div class="faces">
+<div class="face"><button class="holo" id="vCard" type="button" aria-label="翻到背面"><img id="vImg" alt=""><span class="film"></span><span class="glare"></span><span class="edge"></span></button></div>
+<div class="face rear" id="rear"><div><div class="ed" id="rEd"></div><h3 id="rTitle"></h3><p id="rDesc"></p></div><div class="row" style="justify-content:space-between"><span id="rSeries"></span><span class="seal" aria-hidden="true">雯</span></div></div>
+</div>
+</div>
+<div class="info">
+<div class="series" id="vSeries"></div>
+<h2 id="vTitle"></h2>
+<p class="tag" id="vTag"></p>
+<p class="desc" id="vDesc"></p>
+<div class="seg" role="group" aria-label="质感"><button type="button" data-fin="holo" aria-pressed="true">虹彩</button><button type="button" data-fin="glass" aria-pressed="false">玻璃</button><button type="button" data-fin="matte" aria-pressed="false">素面</button></div>
+<label class="slide" for="holoAmt">镀膜强度<input id="holoAmt" type="range" min="0" max="100" value="55"></label>
+<div class="row"><button class="btn dark" id="flipBtn" type="button">翻到背面</button><button class="round" id="vPrev" type="button" aria-label="上一幅"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="round" id="vNext" type="button" aria-label="下一幅"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><span class="count" id="vCount"></span></div>
+</div>
+</div>
+</dialog>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const seriesTint={charm:'#F6C9DC',duo:'#CDEEE3',series:'#D6DBF8',classic:'#F7EBC4',all:'#E6DDF3'};
+let data={works:[],series:[]},list=[],cur=0,filter='all',view='reel';
+
+function pale(hex){return `color-mix(in oklab, ${hex} 45%, #ffffff)`}
+function setTint(w){const r=document.documentElement.style;r.setProperty('--tint',pale(w.palette?.[0]||'#F0A3C4'));r.setProperty('--tint2',pale(w.palette?.[1]||'#9FE0CF'))}
+
+function tilt(card,host){
+  const move=e=>{const b=card.getBoundingClientRect();const x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height;
+    card.style.setProperty('--mx',(x*100).toFixed(1)+'%');card.style.setProperty('--my',(y*100).toFixed(1)+'%');
+    if(!reduce){card.style.setProperty('--ry',((x-.5)*16).toFixed(2)+'deg');card.style.setProperty('--rx',((.5-y)*16).toFixed(2)+'deg')}};
+  const reset=()=>{card.style.setProperty('--rx','0deg');card.style.setProperty('--ry','0deg')};
+  host.addEventListener('pointermove',move);host.addEventListener('pointerleave',reset);
+}
+tilt($('#heroCard'),$('#stage'));tilt($('#vCard'),$('#flip'));
+if(!reduce&&window.DeviceOrientationEvent){addEventListener('deviceorientation',e=>{if(e.gamma==null)return;
+  const c=$('#heroCard');const x=Math.max(-1,Math.min(1,e.gamma/30)),y=Math.max(-1,Math.min(1,(e.beta-40)/30));
+  c.style.setProperty('--ry',(x*10)+'deg');c.style.setProperty('--rx',(-y*10)+'deg');c.style.setProperty('--mx',(50+x*40)+'%');c.style.setProperty('--my',(50+y*40)+'%')})}
+
+function hero(w){if(!w)return;$('#heroImg').src=w.originalUrl;$('#heroImg').alt=w.description||w.title;
+  $('#heroCard').style.setProperty('--ar',w.aspect||1);$('#heroTitle').textContent=w.title;$('#heroSub').textContent=w.seriesName+' · '+(w.subtitle||'');setTint(w)}
+
+function chips(){$('#chips').innerHTML=data.series.map(s=>`<button class="chip" type="button" data-s="${esc(s.id)}" aria-pressed="${s.id===filter}" style="--c:${seriesTint[s.id]||'#fff'}">${esc(s.name)}<small>${esc(s.count)}</small></button>`).join('')}
+
+function reel(){
+  $('#reel').innerHTML=list.map((w,i)=>`<button class="slot" type="button" data-i="${i}"><div class="pic"><img loading="lazy" src="${esc(w.originalUrl)}" alt="${esc(w.title)}"></div><p><strong>${esc(w.title)}</strong><small>${esc(w.edition||w.code)}</small></p></button>`).join('');
+  requestAnimationFrame(()=>{focusSlot(0,'instant');fan()});
+}
+function slots(){return [...$('#reel').children]}
+function focusSlot(i,b){const s=slots()[i];if(!s)return;const r=$('#reel');r.scrollTo({left:s.offsetLeft-(r.clientWidth-s.offsetWidth)/2,behavior:b||(reduce?'instant':'smooth')})}
+function fan(){const r=$('#reel'),mid=r.scrollLeft+r.clientWidth/2;let best=0,bd=1e9;
+  slots().forEach((s,i)=>{const c=s.offsetLeft+s.offsetWidth/2,d=(c-mid)/s.offsetWidth;if(Math.abs(d)<bd){bd=Math.abs(d);best=i}
+    const k=Math.max(-1.6,Math.min(1.6,d));s.style.setProperty('--turn',(reduce?0:-k*14)+'deg');s.style.setProperty('--s',(1-Math.min(Math.abs(k),1)*.12).toFixed(3));s.style.setProperty('--o',(1-Math.min(Math.abs(k),1.6)*.3).toFixed(2))});
+  if(best!==cur){cur=best;hero(list[cur])}}
+let raf=0;$('#reel').addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(fan)},{passive:true});
+$('#reel').addEventListener('click',e=>{const s=e.target.closest('.slot');if(!s)return;const i=+s.dataset.i;if(i===cur)open(i);else focusSlot(i)});
+$('#reel').addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();focusSlot(Math.min(cur+1,list.length-1))}if(e.key==='ArrowLeft'){e.preventDefault();focusSlot(Math.max(cur-1,0))}if(e.key==='Enter')open(cur)});
+$('#prev').onclick=()=>focusSlot(Math.max(cur-1,0));$('#next').onclick=()=>focusSlot(Math.min(cur+1,list.length-1));
+$('#chips').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;filter=c.dataset.s;apply()});
+
+// sphere
+let rotX=-12,rotY=0,vel=.12,drag=null,orbRaf=0;
+function globe(){const n=list.length,o=$('#orb'),g=$('#globe');const R=Math.min(g.clientWidth*.36,250);const tw=Math.max(54,Math.min(96,R*2.6/Math.sqrt(n)));
+  o.style.setProperty('--tw',tw+'px');
+  o.innerHTML=list.map((w,i)=>{const y=1-(i+.5)/n*2,lat=Math.asin(y)*180/Math.PI,lon=i*137.508;return `<button class="tile" type="button" data-i="${i}" aria-label="${esc(w.title)}" style="transform:rotateY(${lon.toFixed(1)}deg) rotateX(${lat.toFixed(1)}deg) translateZ(${R.toFixed(0)}px)"><img loading="lazy" src="${esc(w.originalUrl)}" alt=""></button>`}).join('')}
+function spin(){if(!drag&&!reduce)rotY+=vel;$('#orb').style.transform=`rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+  const tiles=$('#orb').children,n=tiles.length;for(let i=0;i<n;i++){const y=1-(i+.5)/n*2,lat=Math.asin(y),lon=(i*137.508+rotY)*Math.PI/180;
+    let z=Math.cos(lat)*Math.cos(lon);const yy=Math.sin(lat),x=rotX*Math.PI/180;z=z*Math.cos(x)-yy*Math.sin(x);tiles[i].style.opacity=(.25+.75*Math.max(0,(z+.3)/1.3)).toFixed(2)}
+  if(view==='globe')orbRaf=requestAnimationFrame(spin)}
+const gl=$('#globe');let moved=0;
+gl.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,rx:rotX,ry:rotY};moved=0;gl.setPointerCapture(e.pointerId)});
+gl.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;moved=Math.max(moved,Math.abs(dx)+Math.abs(dy));rotY=drag.ry+dx*.35;rotX=Math.max(-60,Math.min(60,drag.rx-dy*.3))});
+gl.addEventListener('pointerup',e=>{const d=drag;drag=null;if(moved<6){const el=document.elementFromPoint(e.clientX,e.clientY)?.closest('.tile');if(el)open(+el.dataset.i)}});
+gl.addEventListener('pointercancel',()=>drag=null);
+
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{view=b.dataset.view;document.querySelectorAll('[data-view]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  $('#reelView').hidden=view!=='reel';$('#globeView').hidden=view!=='globe';cancelAnimationFrame(orbRaf);if(view==='globe'){globe();spin()}else fan()});
+new ResizeObserver(()=>{if(view==='globe')globe();else fan()}).observe(document.body);
+
+function apply(){list=filter==='all'?data.works:data.works.filter(w=>w.seriesId===filter);chips();cur=-1;reel();if(view==='globe')globe();hero(list[0])}
+
+// viewer
+const dlg=$('#viewer');let vi=0;
+function fill(i){vi=(i+list.length)%list.length;const w=list[vi];setTint(w);
+  $('#flip').classList.remove('back');$('#flipBtn').textContent='翻到背面';
+  $('#flip').style.setProperty('--ar',w.aspect||1);$('#vImg').src=w.originalUrl;$('#vImg').alt=w.description||w.title;
+  $('#vSeries').textContent=w.seriesName+' · '+(w.edition||'');$('#vTitle').textContent=w.title;$('#vTag').textContent=(w.tagline||'').replace(/ · /g,'，');$('#vDesc').textContent=w.description||'';
+  $('#rEd').textContent='No. '+(w.code||'')+' · '+(w.edition||'');$('#rTitle').textContent=w.title;$('#rDesc').textContent=(w.subtitle||'')+'。'+(w.tagline||'').replace(/ · /g,'，')+'。';$('#rSeries').textContent=w.seriesName;
+  $('#vCount').textContent=(vi+1)+' / '+list.length}
+function open(i){fill(i);if(!dlg.open)dlg.showModal()}
+function flip(){const b=$('#flip').classList.toggle('back');$('#flipBtn').textContent=b?'翻回正面':'翻到背面'}
+$('#vCard').onclick=flip;$('#rear').onclick=flip;$('#flipBtn').onclick=flip;
+$('#vPrev').onclick=()=>fill(vi-1);$('#vNext').onclick=()=>fill(vi+1);$('#close').onclick=()=>dlg.close();
+dlg.addEventListener('close',()=>{if(list[cur])setTint(list[cur])});
+dlg.addEventListener('keydown',e=>{if(e.key==='ArrowRight')fill(vi+1);if(e.key==='ArrowLeft')fill(vi-1)});
+document.querySelectorAll('[data-fin]').forEach(b=>b.onclick=()=>{const c=$('#vCard');c.classList.remove('glass','matte');if(b.dataset.fin!=='holo')c.classList.add(b.dataset.fin);
+  document.querySelectorAll('[data-fin]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+$('#holoAmt').oninput=e=>document.documentElement.style.setProperty('--holo',e.target.value/100);
+$('#heroCard').onclick=()=>open(Math.max(cur,0));
+$('#shuffle').onclick=()=>{const i=Math.floor(Math.random()*list.length);if(view==='reel')focusSlot(i);else{cur=i;hero(list[i])}};
+
+const d={"series": [{"id": "all", "name": "全部作品", "count": 28}, {"id": "charm", "name": "绮梦萌趣", "count": 8}, {"id": "duo", "name": "甜蜜双人", "count": 9}, {"id": "series", "name": "星愿典藏", "count": 9}, {"id": "classic", "name": "先期典藏", "count": 2}], "works": [{"index": 1, "code": "01", "slug": "charm-01-hanfu-crown-chibi", "seriesId": "charm", "seriesName": "绮梦萌趣", "title": "红衣小冠", "subtitle": "粉黛汉服 · 紫发金冠", "tagline": "锦衣云袖相依 · 红晕藏不住的欢喜", "edition": "01 / 08", "description": "粉发汉服少女依偎在紫发金冠红衣少年身旁的 Q 版古风 3D 全息典藏闪卡。", "aspect": 1.0364, "palette": ["#ff8f28", "#9086ff"], "originalUrl": "https://wenwen-studio.wenwen-art.workers.dev/assets/originals/charm-01-hanfu-crown-chibi.jpg"}, {"index": 2, "code": "02", "slug": "charm-02-violet-maid-chibi", "seriesId": "charm", "seriesName": "绮梦萌趣", "title": "紫缎茗会", "subtitle": "金纹眼罩 · 紫白女仆", "tagline": "漫步蕾丝茶会 · 温柔相伴的午后", "edition": "02 / 08", "description": "栗发金纹眼罩与紫白女仆装双人在浅蓝蕾丝前并肩同行的 3D 全息典藏闪卡。", "aspect": 1, "palette": ["#9c7cff", "#ff9b42"], "originalUrl": "https://wenwen-studio.wenwen-art.workers.dev/assets/originals/charm-02-violet-maid-chibi.jpg"}, {"index": 3, "code": "03", "slug": "charm-03-detective-halo-chibi", "seriesId": "charm", "seriesName": "绮梦萌趣", "title": "双环咖啡", "subtitle": "褐帽蓝环 · 热咖红环", "tagline": "背靠背紧握的手 · 咖啡香里的默契", "edition": "03 / 08", "description": "头顶蓝红双光环的褐帽侦探风少年与热咖搭档背靠背牵手的 3D 全息典藏闪卡。", "aspect": 1, "palette": ["#5db7ff", "#ff9438"], "originalUrl": "https://wenwen-studio.wenwen-art.workers.dev/assets/originals/charm-03-detective-halo-chibi.jpg"}, {"index": 4, "code": "04", "slug": "charm-04-golden-braid-chibi", "seriesId": "charm", "seriesName": "绮梦萌趣", "title": "金卷星跃", "subtitle": "金发卷辫 · 碧带白裙", "tagline": "星芒落满淡紫蕾丝 · 轻快跃起的笑颜", "edition": "04 / 08", "description": "金发卷辫少女身着碧带白裙，在淡紫爱心蕾丝间轻快跃起的 3D 全息典藏闪卡。", "aspect": 1, "palette": ["#ffb830", "#a27eff"], "originalUrl": "https://wenwen-studio.wenwen-art.workers.dev/assets/originals/charm-04-golden-braid-chibi.jpg"}, {"index": 5, "code": "05", "slug": "charm-05-jade-ribbons-fairy", "seriesId": "charm", "seriesName": "绮梦萌趣", "title": "碧霞仙袂", "subtitle": "墨发花簪 · 粉碧披帛", "tagline": "霓裳曳动春风 · 翠羽粉霞入画来", "edition": "05 / 08", "description": "墨发双髻花簪仙女身披粉碧丝带与鹅黄流云长裙，立于青翠蕾丝前的 3D 全息典藏闪卡。", "aspect": 0.7598, "palette": ["#46d2a4", "#ff7eb6"], "originalUrl": "https://wenwen-studio.wenwen-art.workers.dev/assets/originals/charm-05-jade-ribbons-fairy.jpg"}, {"index": 6, "code": "06", "slug": "charm-06-lotus-staff-chibi", "seriesId": "charm", "seriesName": "绮梦萌趣", "title": "金莲灵伴", "subtitle": "橘发莲杖 · 翠衣白发", "tagline": "金莲轻绽粉霞间 · 携手共赴奇幻境", "edition": "06 / 08", "description": "橘发执金莲法杖少年与翠衣白发灵角少女在粉霞蕾丝中翱翔的 3D 全息典藏闪卡。", "aspect": 0.9541, "palette": ["#ff88b2", "#5fd6a8"], "originalUrl": "https://wenwen-studio.wenwen-art.workers.dev/assets/originals/charm-06-lotus-staff-chibi.jpg"}, {"index": 7, "code": "07", "slug": "charm-07-fan-hanfu-chibi", "seriesId": "charm", "seriesName": "绮梦萌趣", "title": "青扇娇嗔", "subtitle": "执扇粉裳 · 金发追影", "tagline": "薄荷格纹里的欢喜冤家 · 嗔笑皆温柔", "edition": "07 / 08", "description": "薄荷格纹背景中执粉扇鼓腮的黑发少女与含泪追赶的金发马尾少年 3D 全息典藏闪卡。", "aspect": 1, "palette": ["#63d69c", "#ff9d3b"], "originalUrl": "https://wenwen-studio.wenwen-art.workers.dev/assets/originals/charm-07-fan-hanfu-chibi.jpg"}, {"index": 8, "code": "08", "slug": "charm-08-kimono-cake-chibi", "seriesId": "charm", "seriesName": "绮梦萌趣", "title": "绯樱和服", "subtitle": "紫马尾黄衫 · 绯红和服", "tagline": "草莓蛋糕与晴空彩旗 · 执手相视的暖意", "edition": "08 / 08", "description": "紫发黄衫少女与绯红和服少年在晴空彩旗与草莓蛋糕旁温柔牵手的 3D 全息典藏闪卡。", "aspect": 1, "palette": ["#64b8ff", "#ff6d7c"], "originalUrl": "https://wenwen-studio.wenwen-art.workers.dev/assets/originals/charm-08-kimono-cake-chibi.jpg"}, {"index": 9, "code": "09", "slug": "duo-01-bunny-cat-chibi", "seriesId": "duo", "seriesName": "甜蜜双人", "title": "兔耳猫影", "subtitle": "甜粉兔帽 · 软萌猫耳", "tagline": "粉格蕾丝与小拍立得 · 扑进怀里的甜度", "edition": "01 / 09", "description": "戴着兔耳帽的粉衣女孩扑进猫耳男孩怀里，在粉格蕾丝与双人拍立得间定格的 3D 全息闪卡。", "aspect": 1, "palette": ["#ff86b0", "#8994ff"], "originalUrl": "https://wenwen-studio.wenwen-art.workers.dev/assets/originals/duo-01-bunny-cat-chibi.jpg"}, {"index": 10, "code": "10", "slug": "duo-02-hat-gentleman-chibi", "seriesId": "duo", "seriesName": "甜蜜双人", "title": "白帽约定", "subtitle": "暗发兔夹 · 紫带白礼帽", "tagline": "牵手跃起在晴蓝花边里的明媚瞬间", "edition": "02 / 09", "description": "暗发兔夹少女与白礼帽少年牵手跃起于晴蓝蕾丝与明黄光晕中的 3D 全息闪卡。", "aspect": 1, "palette": ["#6cb8ff", "#ffd447"], "originalUrl": "https://wenwen-studio.wenwen-art.workers.dev/assets/originals/duo-02-hat-gentleman-chibi.jpg"}, {"index": 11, "code": "11", "slug": "duo-03-strawberry-skull-duo", "seriesId": "duo", "seriesName": "甜蜜双人", "title": "甜酷双星", "subtitle": "草莓粉裙 · 蓝发酷妹", "tagline": "一半草莓甜心 · 一半冰蓝叛逆", "edition": "03 / 09", "description": "草莓粉兔女仆少女与冰蓝长发酷妹在粉格相框与蝴蝶结贴纸间合影的 3D 全息闪卡。", "aspect": 0.7109, "palette": ["#ff7eb8", "#59c4ff"], "originalUrl": "https://wenwen-studio.wenwen-art.workers.dev/assets/originals/duo-03-strawberry-skull-duo.jpg"}, {"index": 12, "code": "12", "slug": "duo-04-matcha-drink-chibi", "seriesId": "duo", "seriesName": "甜蜜双人", "title": "青柠同饮", "subtitle": "猫耳绒帽 · 双吸管甜饮", "tagline": "并肩分享同一杯清甜微风", "edition": "04 / 09", "description": "橙色猫耳帽少年与兔耳帽少女并肩共饮青柠甜饮的清新 3D 全息闪卡。", "aspect": 1, "palette": ["#92dc5c", "#ff9648"], "originalUrl": "https://wenwen-studio.wenwen-art.workers.dev/assets/originals/duo-04-matcha-drink-chibi.jpg"}, {"index": 13, "code": "13", "slug": "duo-05-kuromi-couple", "seriesId": "duo", "seriesName": "甜蜜双人", "title": "酷洛恋歌", "subtitle": "莓果双马尾 · 棋盘发带", "tagline": "甜辣库洛米相框里的心跳节拍", "edition": "05 / 09", "description": "莓果双马尾少女依偎在棋盘发带少年身旁，被蓝格相框与库洛米贴纸环绕的 3D 全息闪卡。", "aspect": 0.8242, "palette": ["#ff8a3d", "#967eff"], "originalUrl": "https://wenwen-studio.wenwen-art.workers.dev/assets/originals/duo-05-kuromi-couple.jpg"}, {"index": 14, "code": "14", "slug": "duo-06-trench-duo", "seriesId": "duo", "seriesName": "甜蜜双人", "title": "风衣拍档", "subtitle": "紫发犬耳 · 银发红夹克", "tagline": "酷飒并肩的默契双人留影", "edition": "06 / 09", "description": "卡其风衣紫发犬耳少年与酒红夹克银发少女酷飒比耶合影的 3D 全息闪卡。", "aspect": 0.8848, "palette": ["#f59638", "#7d96ff"], "originalUrl": "https://wenwen-studio.wenwen-art.workers.dev/assets/originals/duo-06-trench-duo.jpg"}, {"index": 15, "code": "15", "slug": "duo-07-apple-glasses-duo", "seriesId": "duo", "seriesName": "甜蜜双人", "title": "果香蜜友", "subtitle": "红框眼镜 · 粉发甜心", "tagline": "苹果发夹与绒毛领口的元气合影", "edition": "07 / 09", "description": "戴红框眼镜的银发水果少女与粉发长发蜜友在暖黄爪印相框里亲密合影的 3D 全息闪卡。", "aspect": 0.7324, "palette": ["#ffb738", "#ff74a4"], "originalUrl": "https://wenwen-studio.wenwen-art.workers.dev/assets/originals/duo-07-apple-glasses-duo.jpg"}, {"index": 16, "code": "16", "slug": "duo-08-ribbed-blue-chibi", "seriesId": "duo", "seriesName": "甜蜜双人", "title": "蓝纹牵手", "subtitle": "骨头小夹 · 浅蓝条纹", "tagline": "星光条纹与小兔见证的温柔同行", "edition": "08 / 09", "description": "浅蓝条纹蕾丝前牵手漫步的棕发 Q 版双人与小兔贴纸 3D 全息闪卡。", "aspect": 1, "palette": ["#6ec5ff", "#ff984c"], "originalUrl": "https://wenwen-studio.wenwen-art.workers.dev/assets/originals/duo-08-ribbed-blue-chibi.jpg"}, {"index": 17, "code": "17", "slug": "duo-09-switch-gamers-chibi", "seriesId": "duo", "seriesName": "甜蜜双人", "title": "掌机电波", "subtitle": "撞色潮发 · 星帽黑长直", "tagline": "双人联机开黑 · 满格心动的电玩夜", "edition": "09 / 09", "description": "撞色潮发少年与星帽黑长直少女同握掌机联机互动的萌趣 3D 全息闪卡。", "aspect": 1, "palette": ["#7d8eff", "#4fd8e8"], "originalUrl": "https://wenwen-studio.wenwen-art.workers.dev/assets/originals/duo-09-switch-gamers-chibi.jpg"}, {"index": 18, "code": "18", "slug": "series-01-starlight-empress", "seriesId": "series", "seriesName": "星愿典藏", "title": "星冠圣辉", "subtitle": "紫发星环 · 羽翼礼裙", "tagline": "星环流转 · 虹彩降临的璀璨时刻", "edition": "01 / 09", "description": "紫发星冠圣女身着羽翼礼裙，立于嫩绿蕾丝光环前的 3D 全息典藏闪卡。", "aspect": 0.667, "palette": ["#b47eff", "#ffb43b"], "originalUrl": "https://wenwen-studio.wenwen-art.workers.dev/assets/originals/series-01-starlight-empress.jpg"}, {"index": 19, "code": "19", "slug": "series-02-bunny-sailor", "seriesId": "series", "seriesName": "星愿典藏", "title": "晴夏兔铃", "subtitle": "金发水手 · 软萌兔包", "tagline": "晴空与海风 · 跃动夏日的元气节拍", "edition": "02 / 09", "description": "元气金发水手少女背着软萌小兔包，跃起于浅蓝蕾丝花边前的 3D 全息典藏闪卡。", "aspect": 0.75, "palette": ["#5bb4ff", "#ff9d3b"], "originalUrl": "https://wenwen-studio.wenwen-art.workers.dev/assets/originals/series-02-bunny-sailor.jpg"}, {"index": 20, "code": "20", "slug": "series-03-azure-bride", "seriesId": "series", "seriesName": "星愿典藏", "title": "苍蓝星纱", "subtitle": "金发蓝冕 · 轻纱曳地", "tagline": "星月垂落裙摆 · 轻舞流光的梦境", "edition": "03 / 09", "description": "金发蓝冕少女身披星月轻纱长裙，于淡粉缎带蕾丝前翩然起舞的 3D 全息典藏闪卡。", "aspect": 0.6855, "palette": ["#7e9eff", "#ffc045"], "originalUrl": "https://wenwen-studio.wenwen-art.workers.dev/assets/originals/series-03-azure-bride.jpg"}, {"index": 21, "code": "21", "slug": "series-04-gothic-rose", "seriesId": "series", "seriesName": "星愿典藏", "title": "暗夜紫蔷", "subtitle": "银发哥特 · 珍珠黑礼帽", "tagline": "暗夜蔷薇绽放 · 银月下的优雅秘语", "edition": "04 / 09", "description": "银发哥特少女身着紫黑珍珠蕾丝洋装，优雅浮跃于淡紫花边前的 3D 全息典藏闪卡。", "aspect": 0.7139, "palette": ["#8a6eff", "#ff7ea8"], "originalUrl": "https://wenwen-studio.wenwen-art.workers.dev/assets/originals/series-04-gothic-rose.jpg"}, {"index": 22, "code": "22", "slug": "series-05-frost-butterfly", "seriesId": "series", "seriesName": "星愿典藏", "title": "冰蝶雪羽", "subtitle": "银白长发 · 苍蓝蝶袖", "tagline": "霜蝶翩然振翅 · 澄澈如雪的静谧", "edition": "05 / 09", "description": "银白长发少女着冰蓝蝶翼振袖礼裙，如雪中精灵般清透的 3D 全息典藏闪卡。", "aspect": 0.7031, "palette": ["#68c2ff", "#9b8eff"], "originalUrl": "https://wenwen-studio.wenwen-art.workers.dev/assets/originals/series-05-frost-butterfly.jpg"}, {"index": 23, "code": "23", "slug": "series-06-clover-witch", "seriesId": "series", "seriesName": "星愿典藏", "title": "四叶森语", "subtitle": "白发猫耳 · 翠羽魔女帽", "tagline": "四叶草轻曳 · 唤醒林间翡翠星芒", "edition": "06 / 09", "description": "白发猫耳翠绿魔女轻扶星环大礼帽，立于暖黄蕾丝光环前的 3D 全息典藏闪卡。", "aspect": 0.71, "palette": ["#5cd486", "#ffc83d"], "originalUrl": "https://wenwen-studio.wenwen-art.workers.dev/assets/originals/series-06-clover-witch.jpg"}, {"index": 24, "code": "24", "slug": "series-07-crimson-postage", "seriesId": "series", "seriesName": "星愿典藏", "title": "绯红邮笺", "subtitle": "粉发双马尾 · 宝石礼裙", "tagline": "寄自水彩季节的绯红玫瑰信笺", "edition": "07 / 09", "description": "粉发双马尾红金宝石礼裙少女，自复古粉色花卉邮票信笺中跃出的 3D 全息典藏闪卡。", "aspect": 0.75, "palette": ["#ff7296", "#ffb042"], "originalUrl": "https://wenwen-studio.wenwen-art.workers.dev/assets/originals/series-07-crimson-postage.jpg"}, {"index": 25, "code": "25", "slug": "series-08-parfait-duo", "seriesId": "series", "seriesName": "星愿典藏", "title": "甜点时光", "subtitle": "金蓝双姝 · 芭菲手账", "tagline": "奶油芭菲与蓝丝带 · 闪闪发光的午后", "edition": "08 / 09", "description": "金发与蓝粉双发少女在樱桃黄相框与芭菲贴纸间欢笑合影的 3D 全息典藏闪卡。", "aspect": 0.75, "palette": ["#ffa438", "#6bc6ff"], "originalUrl": "https://wenwen-studio.wenwen-art.workers.dev/assets/originals/series-08-parfait-duo.jpg"}, {"index": 26, "code": "26", "slug": "series-09-mint-sakura", "seriesId": "series", "seriesName": "星愿典藏", "title": "樱薄蝶舞", "subtitle": "粉绿渐变 · 四叶蝶影", "tagline": "樱风掠过薄荷枝 · 紫蝶栖落裙间", "edition": "09 / 09", "description": "樱粉渐变薄荷绿长发少女轻盈起舞，紫蝶与四叶草点缀裙间的 3D 全息典藏闪卡。", "aspect": 0.6689, "palette": ["#ff84b4", "#5ad8a8"], "originalUrl": "https://wenwen-studio.wenwen-art.workers.dev/assets/originals/series-09-mint-sakura.jpg"}, {"index": 27, "code": "27", "slug": "cinnamoroll-couple", "seriesId": "classic", "seriesName": "先期典藏", "title": "玉桂恋曲", "subtitle": "云端暖冬 · 软绒围巾", "tagline": "软绒围巾里的心动时刻", "edition": "002 / 002", "description": "银发双人共围一条软绒白围巾，在粉色蕾丝与大耳狗贴纸相框中跃然而出的 3D 全息典藏闪卡。", "aspect": 0.7324, "palette": ["#6ec4ff", "#ffc84d"], "originalUrl": "https://wenwen-studio.wenwen-art.workers.dev/assets/originals/cinnamoroll-couple.jpg"}, {"index": 28, "code": "28", "slug": "roco-demo", "seriesId": "classic", "seriesName": "先期典藏", "title": "洛克王国", "subtitle": "星光草地 · 伙伴集结", "tagline": "阳光洒满草地 · 与伙伴们跃向冒险", "edition": "001 / 001", "description": "迪莫、魔力猫、水蓝蓝、火花与小洛克们在阳光草地上欢聚跃起的 3D 全息典藏闪卡。", "aspect": 0.5124, "palette": ["#64d468", "#ff9c34"], "originalUrl": "https://wenwen-studio.wenwen-art.workers.dev/assets/originals/roco-demo.png"}]};
+data=d;$('#fWorks').textContent=d.works.length;$('#fSeries').textContent=d.series.filter(s=>s.id!=='all').length;apply();
+}
+</script>
+</body>
+</html>
